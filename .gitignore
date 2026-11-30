@@ -1,0 +1,9 @@
+secret.key
+nxs-token.txt
+keys/
+*.pem
+*.jar
+worlds/
+players/
+logs/
+cache/

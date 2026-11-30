@@ -1,0 +1,54 @@
+name: playit
+services:
+  playit:
+    container_name: playit
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    network_mode: host
+    restart: unless-stopped
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /etc/playit
+        if [ -n "$${SECRET_KEY:-}" ] && [ "$${SECRET_KEY}" != "COLE_SUA_SECRET_KEY_AQUI" ]; then
+          printf "%s" "$${SECRET_KEY}" > /etc/playit/secret.key
+        fi
+        while [ ! -s /etc/playit/secret.key ]; do
+          echo "[AGUARDANDO SECRET_KEY] Gere sua chave em https://playit.gg/account/agents/new-docker!"
+          sleep 15
+        done
+        exec /playit/entrypoint.sh
+    environment:
+      TZ: UTC
+      SECRET_KEY: ""
+      SECRET_KEY_FILE: /etc/playit/secret.key
+      CERT_DIR: /etc/playit/certs
+    volumes:
+      - type: bind
+        source: /DATA/AppData/playit
+        target: /etc/playit
+    x-casaos:
+      envs:
+        - container: SECRET_KEY
+          description:
+            en_us: Chave Docker gerada em https://playit.gg/account/agents/new-docker
+      volumes:
+        - container: /etc/playit
+          description:
+            en_us: Pasta persistente da chave e certificados Playit.gg
+x-casaos:
+  architectures:
+    - arm64
+    - amd64
+  main: playit
+  author: Playit.gg
+  category: Networking
+  developer: Playit Cloud
+  icon: https://playit.gg/assets/images/logo.png
+  index: /
+  port_map: ""
+  scheme: http
+  tagline:
+    en_us: Tunel publico gratuito para Minecraft sem abrir portas no roteador (CGNAT)
+  title:
+    en_us: Playit.gg Tunnel

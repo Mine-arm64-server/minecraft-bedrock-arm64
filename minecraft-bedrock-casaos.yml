@@ -1,0 +1,45 @@
+name: minecraft-bedrock
+services:
+  minecraft-bedrock:
+    container_name: minecraft-bedrock
+    build:
+      context: ./powernukkitx
+    image: powernukkitx-arm64:latest
+    network_mode: host
+    cpuset: "4-7"
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      TZ: UTC
+    volumes:
+      - type: bind
+        source: /DATA/AppData/powernukkitx
+        target: /pnx
+    x-casaos:
+      envs: []
+      ports:
+        - container: "19132"
+          protocol: udp
+          description:
+            en_us: Porta publica/local PowerNukkitX NetherNet + RakNet (TCP/UDP)
+      volumes:
+        - container: /pnx
+          description:
+            en_us: Mundos, plugins e pnx.yml do PowerNukkitX 3.0.6 (ARM64 Nativo)
+x-casaos:
+  architectures:
+    - arm64
+    - amd64
+  main: minecraft-bedrock
+  author: PowerNukkitX
+  category: Games
+  developer: PowerNukkitX Team
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@main/Apps/MinecraftServer/icon.png
+  index: /
+  port_map: ""
+  scheme: http
+  tagline:
+    en_us: Servidor Minecraft Bedrock Nativo ARM64 Ultra Rapido (PowerNukkitX 3.0.6 + Playit NXS)
+  title:
+    en_us: Minecraft Bedrock (PNX ARM64)

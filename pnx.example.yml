@@ -1,0 +1,72 @@
+# Basic settings for PowerNukkitX 3.0.6 (ARM64 Optimized + Playit NXS)
+settings:
+  ip: 0.0.0.0
+  port: 19132
+  maxPlayers: 20
+  defaultLevelName: world
+  allowList: false
+  motd: Bedrock ARM64 Server
+  sub-motd: Survival Online
+  language: eng
+  safeSpawn: true
+  autoSave: true
+  autosaveDelay: 6000
+  xboxAuth: false
+
+player-settings:
+  savePlayerData: true
+  forceSkinTrusted: true
+  checkMovement: true
+
+gameplay-settings:
+  viewDistance: 8
+  difficulty: 2
+  spawnProtection: 0
+  cacheStructures: true
+  enableMobAi: true
+  enableRedstone: true
+  tickRedstone: true
+
+level-settings:
+  levelThread: true
+  autoTickRate: true
+  levelWorkerThreads: 4
+  entitySpawnCap: 256
+
+chunk-settings:
+  perTickSend: 32
+  spawnThreshold: 36
+  tickRadius: 4
+  generationQueueSize: 8
+  saveGenerated: true
+
+network-settings:
+  compressionLevel: 4
+  zlibProvider: 3
+  enableQuery: false
+  checkLoginTime: false
+  nethernet:
+    signalingMode: hybrid
+    signalingPort: 19132
+    udpPort: 19132
+    stun-servers: []
+    advertise-addresses:
+      - "YOUR_PLAYIT_TUNNEL_IP:YOUR_PLAYIT_TUNNEL_PORT"
+    identityFile: keys/identity.pem
+    identityDomain: "Bedrock ARM64 Server"
+    nxs:
+      endpoint: https://nethernet.playit.gg
+      token: file:nxs-token.txt
+      advertise-addresses:
+        - "YOUR_PLAYIT_TUNNEL_IP:YOUR_PLAYIT_TUNNEL_PORT"
+      advanced:
+        assisted-joins: false
+        connection-checks: true
+        stun-discovery: false
+        deregister-on-shutdown: false
+
+performance-settings:
+  asyncWorkers: auto
+  baseTps: 20
+  registryCacheEnabled: true
+  registryCachePath: cache/registry_cache.bin
