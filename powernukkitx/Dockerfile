@@ -4,7 +4,8 @@ RUN apt-get update -qq && \
     apt-get install -y -qq --no-install-recommends ca-certificates curl && \
     rm -rf /var/lib/apt/lists/*
 ENTRYPOINT ["java", \
-  "-Xms512M", "-Xmx1536M", \
+  "-Xms768M", "-Xmx1536M", \
+  "-XX:+AlwaysPreTouch", \
   "-XX:+UseG1GC", \
   "-XX:+ParallelRefProcEnabled", \
   "-XX:MaxGCPauseMillis=30", \
