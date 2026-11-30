@@ -68,5 +68,5 @@ network-settings:
 performance-settings:
   asyncWorkers: auto
   baseTps: 20
-  registryCacheEnabled: true
+  registryCacheEnabled: false
   registryCachePath: cache/registry_cache.bin
